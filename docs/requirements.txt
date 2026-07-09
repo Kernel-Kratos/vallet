@@ -1,0 +1,15 @@
+ Distributed API Gateway & Circuit Breaker
+
+This is pure microservices infrastructure. You build the traffic cop that sits in front of other APIs.
+
+
+Person 1 (The Reverse Proxy): Builds a server that takes an incoming HTTP request, reads a configuration file, forwards the request to a dummy backend service, and returns the response.
+
+
+Person 2 (The Rate Limiter): Implements a "sliding window" or "token bucket" algorithm to block requests if a specific IP hits the proxy more than 100 times a minute.
+
+
+Person 3 (Distributed State): Moves the rate-limiter state out of local memory and into Redis, so you could technically run 5 instances of this gateway and they would share the same limit pool.
+
+
+Person 4 (The Circuit Breaker): Adds failure detection. If the backend service times out 3 times in a row, the proxy "trips the circuit" and immediately returns a 503 Service Unavailable for the next 30 seconds to give the backend time to recover. 
